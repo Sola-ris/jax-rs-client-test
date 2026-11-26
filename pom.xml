@@ -272,6 +272,12 @@
                     <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
                     <artifactId>*</artifactId>
                 </exclusion>
+
+                <!-- Exclude unused vulnerable dependency -->
+                <exclusion>
+                    <groupId>com.github.java-json-tools</groupId>
+                    <artifactId>json-patch</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
         <dependency>
