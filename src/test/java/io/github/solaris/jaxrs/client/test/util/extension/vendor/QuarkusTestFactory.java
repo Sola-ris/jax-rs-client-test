@@ -13,6 +13,7 @@ import java.util.stream.Stream;
 
 import jakarta.ws.rs.ext.RuntimeDelegate;
 
+import org.eclipse.microprofile.config.spi.ConfigProviderResolver;
 import org.eclipse.microprofile.rest.client.spi.RestClientBuilderResolver;
 import org.junit.jupiter.api.DynamicNode;
 import org.junit.jupiter.api.DynamicTest;
@@ -23,6 +24,7 @@ import org.opentest4j.TestAbortedException;
 import io.github.solaris.jaxrs.client.test.util.FilterExceptionAssert;
 import io.github.solaris.jaxrs.client.test.util.FilterExceptionAssert.DefaultFilterExceptionAssert;
 import io.github.solaris.jaxrs.client.test.util.extension.classpath.JacksonFreeTest;
+import io.smallrye.config.SmallRyeConfigProviderResolver;
 
 public abstract class QuarkusTestFactory {
     private static final boolean ENABLED = VENDORS.contains(RESTEASY_REACTIVE);
@@ -44,11 +46,14 @@ public abstract class QuarkusTestFactory {
                 .filter(method -> !method.isAnnotationPresent(JacksonFreeTest.class))
                 .map(method -> DynamicTest.dynamicTest(generateMethodName(method), () -> {
                     ClassLoader oldClassLoader = Thread.currentThread().getContextClassLoader();
+                    SmallRyeConfigProviderResolver configResolver = (SmallRyeConfigProviderResolver) ConfigProviderResolver.instance();
                     try {
+                        configResolver.registerConfig(configResolver.getConfig(), RESTEASY_REACTIVE.getVendorClassLoader());
                         Thread.currentThread().setContextClassLoader(RESTEASY_REACTIVE.getVendorClassLoader());
                         ReflectionSupport.invokeMethod(method, getTestInstance(), getArgs(method));
                     } finally {
                         Thread.currentThread().setContextClassLoader(oldClassLoader);
+                        configResolver.releaseConfig(RESTEASY_REACTIVE.getVendorClassLoader());
                     }
                 }));
     }
