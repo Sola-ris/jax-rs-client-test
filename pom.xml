@@ -648,7 +648,7 @@
             <properties>
                 <version.jax-rs>4.0.0</version.jax-rs>
 
-                <version.cxf>4.2.4</version.cxf>
+                <version.cxf>4.2.5</version.cxf>
                 <version.jersey>4.0.3</version.jersey>
                 <version.quarkus>4.0.1</version.quarkus>
                 <version.resteasy>7.0.6.Final</version.resteasy>
