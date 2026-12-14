@@ -39,6 +39,9 @@ updates:
       - dependency-name: "org.glassfish.jersey.*:*"
         update-types:
           - "version-update:semver-major"
+      - dependency-name: "io.quarkus:*"
+        update-types:
+          - "version-update:semver-major"
       - dependency-name: "org.apache.cxf:*"
         update-types:
           - "version-update:semver-major"
