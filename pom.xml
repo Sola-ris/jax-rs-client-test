@@ -650,7 +650,7 @@
 
                 <version.cxf>4.2.5</version.cxf>
                 <version.jersey>4.0.3</version.jersey>
-                <version.quarkus>4.0.1</version.quarkus>
+                <version.quarkus>4.0.2</version.quarkus>
                 <version.resteasy>7.0.7.Final</version.resteasy>
 
                 <vendors.enabled>
