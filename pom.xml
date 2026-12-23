@@ -612,6 +612,20 @@
                         <requireJavaVersion>
                             <version>25</version>
                         </requireJavaVersion>
+
+                        <bannedDependencies>
+                            <searchTransitive>false</searchTransitive>
+                            <includes>
+                                <include>*:*:*:*:test:*</include>
+                                <include>org.jspecify:jspecify</include>
+                                <include>net.minidev:json-smart</include>
+                                <include>com.jayway.jsonpath:json-path</include>
+                                <include>jakarta.ws.rs:jakarta.ws.rs-api</include>
+                            </includes>
+                            <excludes>
+                                <exclude>*</exclude>
+                            </excludes>
+                        </bannedDependencies>
                     </rules>
                 </configuration>
             </plugin>
