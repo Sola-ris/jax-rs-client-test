@@ -698,6 +698,19 @@
                     <artifactId>jersey-media-json-jackson3</artifactId>
                     <version>${version.jersey}</version>
                     <scope>test</scope>
+                    <exclusions>
+                        <!-- Exclude outdated Jackson dependencies -->
+                        <exclusion>
+                            <groupId>tools.jackson.core</groupId>
+                            <artifactId>*</artifactId>
+                        </exclusion>
+
+                        <!-- Excluded because it overrides the version pulled in by jackson-jakarta-rs-json-provider -->
+                        <exclusion>
+                            <groupId>com.fasterxml.jackson.core</groupId>
+                            <artifactId>jackson-annotations</artifactId>
+                        </exclusion>
+                    </exclusions>
                 </dependency>
             </dependencies>
         </profile>
