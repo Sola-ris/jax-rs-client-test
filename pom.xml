@@ -284,6 +284,7 @@
             <groupId>dev.resteasy.providers</groupId>
             <artifactId>resteasy-jackson-provider</artifactId>
             <version>1.0.1.Final</version>
+            <scope>test</scope>
             <exclusions>
                 <exclusion>
                     <groupId>org.jboss.resteasy</groupId>
