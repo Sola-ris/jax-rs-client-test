@@ -289,6 +289,25 @@
                     <groupId>org.jboss.resteasy</groupId>
                     <artifactId>resteasy-core</artifactId>
                 </exclusion>
+
+                <!-- Exclude outdated Jackson dependencies -->
+                <exclusion>
+                    <groupId>tools.jackson.core</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>tools.jackson.module</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>tools.jackson.jakarta.rs</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+                <!-- Excluded because it overrides the version pulled in by jackson-jakarta-rs-json-provider -->
+                <exclusion>
+                    <groupId>com.fasterxml.jackson.core</groupId>
+                    <artifactId>jackson-annotations</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
         <dependency>
