@@ -113,6 +113,11 @@ public record MockClientRequestContext(
     }
 
     @SuppressWarnings("unused")
+    public String getHeaderString(String name, String separator) {
+        throw new UnsupportedOperationException();
+    }
+
+    @SuppressWarnings("unused")
     public boolean containsHeaderString(String name, String valueSeparatorRegex, Predicate<String> valuePredicate) {
         throw new UnsupportedOperationException();
     }

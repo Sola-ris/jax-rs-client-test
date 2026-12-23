@@ -75,6 +75,12 @@ public interface RequestContextStub extends ClientRequestContext {
         throw new UnsupportedOperationException();
     }
 
+    // @Override in JAX-RS 5
+    @SuppressWarnings("unused")
+    default String getHeaderString(String name, String separator) {
+        throw new UnsupportedOperationException();
+    }
+
     // @Override in JAX-RS 4
     @SuppressWarnings("unused")
     default boolean containsHeaderString(String name, String valueSeparatorRegex, Predicate<String> valuePredicate) {

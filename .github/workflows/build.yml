@@ -38,3 +38,6 @@ jobs:
 
       - name: Build with Maven (JAX-RS 4.0)
         run: ./mvnw -B clean test --file pom.xml -Pjax-rs-4
+
+      - name: Build with Maven (JAX-RS 5.0)
+        run: ./mvnw -B clean test --file pom.xml -Pjax-rs-5
