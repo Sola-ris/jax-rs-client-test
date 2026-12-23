@@ -1,8 +1,5 @@
 package io.github.solaris.jaxrs.client.test.util;
 
-import static java.util.Collections.emptyList;
-import static java.util.Collections.emptyMap;
-
 import java.io.OutputStream;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
@@ -24,7 +21,11 @@ import jakarta.ws.rs.core.MultivaluedMap;
 import jakarta.ws.rs.core.Response;
 
 public record MockClientRequestContext(
-        String method, URI uri, MultivaluedMap<String, String> stringHeaders, MediaType mediaType) implements ClientRequestContext {
+        String method,
+        URI uri,
+        MultivaluedMap<String, String> stringHeaders,
+        MediaType mediaType
+) implements ClientRequestContext {
 
     public MockClientRequestContext(MultivaluedMap<String, String> stringHeaders) {
         this(null, null, stringHeaders, null);
@@ -50,45 +51,14 @@ public record MockClientRequestContext(
         this(null, null, null, null);
     }
 
-    //<editor-fold desc="Interface methods">
-    @Override
-    public Object getProperty(String name) {
-        return null;
-    }
-
-    @Override
-    public Collection<String> getPropertyNames() {
-        return emptyList();
-    }
-
-    @Override
-    public void setProperty(String name, Object object) {
-
-    }
-
-    @Override
-    public void removeProperty(String name) {
-
-    }
-
     @Override
     public URI getUri() {
         return uri;
     }
 
     @Override
-    public void setUri(URI uri) {
-
-    }
-
-    @Override
     public String getMethod() {
         return method;
-    }
-
-    @Override
-    public void setMethod(String method) {
-
     }
 
     @Override
@@ -102,8 +72,44 @@ public record MockClientRequestContext(
     }
 
     @Override
+    public MediaType getMediaType() {
+        return mediaType;
+    }
+
+    //<editor-fold desc="UnsupportedOperationExceptions">
+    @Override
+    public Object getProperty(String name) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public Collection<String> getPropertyNames() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void setProperty(String name, Object object) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void removeProperty(String name) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void setUri(URI uri) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void setMethod(String method) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
     public String getHeaderString(String name) {
-        return "";
+        throw new UnsupportedOperationException();
     }
 
     @SuppressWarnings("unused")
@@ -113,92 +119,87 @@ public record MockClientRequestContext(
 
     @Override
     public Date getDate() {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Locale getLanguage() {
-        return null;
-    }
-
-    @Override
-    public MediaType getMediaType() {
-        return mediaType;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public List<MediaType> getAcceptableMediaTypes() {
-        return emptyList();
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public List<Locale> getAcceptableLanguages() {
-        return emptyList();
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Map<String, Cookie> getCookies() {
-        return emptyMap();
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public boolean hasEntity() {
-        return false;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Object getEntity() {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Class<?> getEntityClass() {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Type getEntityType() {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public void setEntity(Object entity) {
-
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public void setEntity(Object entity, Annotation[] annotations, MediaType mediaType) {
-
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Annotation[] getEntityAnnotations() {
-        return new Annotation[0];
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public OutputStream getEntityStream() {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public void setEntityStream(OutputStream outputStream) {
-
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Client getClient() {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Configuration getConfiguration() {
-        return null;
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public void abortWith(Response response) {
-
+        throw new UnsupportedOperationException();
     }
     //</editor-fold>
 }
