@@ -61,7 +61,7 @@ public final class XpathRequestMatchers {
     }
 
     @SuppressWarnings("unchecked")
-    private <T extends @Nullable Object> T evaluate(ClientRequestContext requestContext, Class<T> targetType) throws Exception {
+    private <T> @Nullable T evaluate(ClientRequestContext requestContext, Class<T> targetType) throws Exception {
         EntityConverter converter = EntityConverter.fromRequestContext(requestContext);
         String xmlString = converter.convertEntity(requestContext, String.class);
 
@@ -168,7 +168,7 @@ public final class XpathRequestMatchers {
      *                          <li>{@link Boolean} ({@link XPathConstants#BOOLEAN})</li>
      *                       </ul>
      */
-    public <T extends @Nullable Object> RequestMatcher valueSatisfies(ThrowingConsumer<T> valueAssertion, Class<T> targetType) {
+    public <T> RequestMatcher valueSatisfies(ThrowingConsumer<@Nullable T> valueAssertion, Class<T> targetType) {
         validateNotNull(valueAssertion, "'valueAssertion' must not be null.");
         validateNotNull(targetType, "'targetType' must not be null.");
         return (XpathRequestMatcher) request -> valueAssertion.accept(evaluate(request, targetType));
